@@ -88,24 +88,23 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 2.7.1 (2023/12/20)**
+**Version 2.8.0 (2026/11/28)**
 
 * **New Features**
 	* None.
 * **Improvements**
 	* None.
 * **Bugfixes**
-	* Added `sanitize_text_field()` sanitation for file path value.
-	* Added `wp_http_validate_url()` sanitation for URL value (props Erwan Le Rousseau @ WPScan).
-* **Developer Notes**
 	* None.
+* **Developer Notes**
+	* Replaced `mb_convert_encoding()` by `htmlspecialchars_decode()`, `utf8_decode()`, and `htmlentities()` for PHP 8.2.
 * **Requires At Least**
 	* PHP v7.4.33.
 	* WordPress v6.0.
 
 == Upgrade Notice ==
 
-= 2.7.1 =
+= 2.8.0 =
 
-(2023/12/20) Added sanitation for file path and URL values.
+(2026/11/28) Replaced `mb_convert_encoding()` by `htmlspecialchars_decode()`, `utf8_decode()`, and `htmlentities()` for PHP 8.2.
 
