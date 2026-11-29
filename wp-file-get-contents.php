@@ -13,7 +13,7 @@
  * Requires PHP: 7.4.33
  * Requires At Least: 6.0
  * Tested Up To: 7.2
- * Version: 2.7.1
+ * Version: 2.8.0
  *
  * Version Numbering: {major}.{minor}.{bugfix}[-{stage}.{level}]
  *
@@ -240,9 +240,16 @@ if ( ! class_exists( 'WPFGC' ) ) {
 			/*
 			 * Maybe convert UTF-8 to HTML entities (default is true).
 			 */
-			if ( $do_utf8 && function_exists( 'mb_convert_encoding' ) ) {
+			if ( $do_utf8 ) {
 
-				$content = mb_convert_encoding( $content, $to_encoding = 'HTML-ENTITIES', $from_encoding = 'UTF-8' );
+				if ( function_exists( 'htmlspecialchars_decode' ) && function_exists( 'utf8_decode' ) && function_exists( 'htmlentities' ) ) {
+
+					$content = htmlspecialchars_decode( utf8_decode( htmlentities( $content, ENT_COMPAT, 'UTF-8', false ) ) );
+			
+				} elseif ( function_exists( 'mb_convert_encoding' ) ) {
+
+					$content = mb_convert_encoding( $content, $to_encoding = 'HTML-ENTITIES', $from_encoding = 'UTF-8' );
+				}
 			}
 
 			/*
