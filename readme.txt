@@ -11,7 +11,7 @@ Contributors: jsmoriss
 Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
-Stable Tag: 2.7.1
+Stable Tag: 2.8.0
 
 A safe and reliable WordPress shortcode for PHP's file_get_contents() function.
 
