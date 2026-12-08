@@ -242,13 +242,14 @@ if ( ! class_exists( 'WPFGC' ) ) {
 			 */
 			if ( $do_utf8 ) {
 
-				if ( function_exists( 'htmlspecialchars_decode' ) && function_exists( 'utf8_decode' ) && function_exists( 'htmlentities' ) ) {
+				if ( function_exists( 'htmlentities' ) && function_exists( 'mb_encode_numericentity' ) ) {
 
-					$content = htmlspecialchars_decode( utf8_decode( htmlentities( $content, ENT_COMPAT, 'UTF-8', false ) ) );
-			
-				} elseif ( function_exists( 'mb_convert_encoding' ) ) {
+					/*
+					 * Use call_user_func_array() to pass $html by reference.
+					 */
+					call_user_func_array( 'htmlentities', array( &$content, ENT_QUOTES, 'UTF-8', $double_encode = false ) );
 
-					$content = mb_convert_encoding( $content, $to_encoding = 'HTML-ENTITIES', $from_encoding = 'UTF-8' );
+					call_user_func_array( 'mb_encode_numericentity', array( &$content, [ 0x80, 0x10FFFF, 0, ~0 ], 'UTF-8' ) );
 				}
 			}
 
