@@ -11,7 +11,7 @@ Contributors: jsmoriss
 Requires PHP: 7.4.33
 Requires At Least: 6.0
 Tested Up To: 7.2
-Stable Tag: 2.8.0
+Stable Tag: 2.9.0
 
 A safe and reliable WordPress shortcode for PHP's file_get_contents() function.
 
@@ -88,7 +88,7 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 2.8.0 (2026/11/28)**
+**Version 2.9.0 (2026/12/08)**
 
 * **New Features**
 	* None.
@@ -97,14 +97,14 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 * **Bugfixes**
 	* None.
 * **Developer Notes**
-	* Replaced `mb_convert_encoding()` by `htmlspecialchars_decode()`, `utf8_decode()`, and `htmlentities()` for PHP 8.2.
+	* Replaced call to `utf8_decode()` for PHP 8.2.
 * **Requires At Least**
 	* PHP v7.4.33.
 	* WordPress v6.0.
 
 == Upgrade Notice ==
 
-= 2.8.0 =
+= 2.9.0 =
 
-(2026/11/28) Replaced `mb_convert_encoding()` by `htmlspecialchars_decode()`, `utf8_decode()`, and `htmlentities()` for PHP 8.2.
+(2026/12/08) Replaced call to `utf8_decode()` for PHP 8.2.
 
