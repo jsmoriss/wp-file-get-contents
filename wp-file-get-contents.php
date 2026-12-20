@@ -68,7 +68,7 @@ if ( ! class_exists( 'WPFGC' ) ) {
 			$this->add_shortcodes();
 		}
 
-		public static function &get_instance() {
+		public static function get_instance() {
 
 			if ( null === self::$instance ) {
 
