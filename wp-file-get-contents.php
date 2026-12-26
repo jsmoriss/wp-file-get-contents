@@ -195,7 +195,6 @@ if ( ! class_exists( 'WPFGC' ) ) {
 			$do_pre_code          = isset( $atts[ 'pre_code' ] ) ? self::get_bool( $atts[ 'pre_code' ] ) : false;
 			$do_pre_lang          = empty( $atts[ 'pre_lang' ] ) ? '' : esc_attr( $atts[ 'pre_lang' ] );
 			$do_pre_title         = empty( $atts[ 'pre_title' ] ) ? '' : esc_attr( $atts[ 'pre_title' ] );
-			$do_utf8              = isset( $atts[ 'utf8' ] ) ? self::get_bool( $atts[ 'utf8' ] ) : true;
 
 			if ( $do_code_lang )         { $do_esc_html_pre_code = true; $do_code_class = trim( $do_code_class . ' language-' . $do_code_lang ); }
 			if ( $do_pre_lang )          { $do_esc_html_pre_code = true; $do_pre_class = trim( $do_pre_class . ' language-' . $do_pre_lang ); }
@@ -235,18 +234,6 @@ if ( ! class_exists( 'WPFGC' ) ) {
 			if ( $do_esc_html ) {
 
 				$content = esc_html( $content );
-			}
-
-			/*
-			 * Maybe convert UTF-8 to HTML entities (default is true).
-			 */
-			if ( $do_utf8 ) {
-
-				if ( function_exists( 'htmlentities' ) && function_exists( 'mb_encode_numericentity' ) ) {
-
-					$content = htmlentities( $content, ENT_QUOTES, 'UTF-8', $double_encode = false );
-					$content = mb_encode_numericentity( $content, [ 0x80, 0x10FFFF, 0, ~0 ], 'UTF-8' );
-				}
 			}
 
 			/*
