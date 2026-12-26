@@ -38,7 +38,6 @@ A safe and reliable WordPress shortcode for PHP's file_get_contents() function.
 * pre_lang = Escape HTML characters, wrap the content in a &lt;pre&gt;&lt;code&gt;&lt;/code&gt;&lt;/pre&gt; container, and add a language class to the 'pre' container (default is none).
 * pre_title = Add a title to the 'pre' container (default is none).
 * url = URL or file URI.
-* utf8 = Encode HTML entities (default is true).
 
 > Note that all file paths (not URLs) are **relative** to the wp-content/ folder. For security reasons, it is not possible to include files outside the wp-content/ folder. As an example, the shortcode attributes `url="file://dir/file.html"` and `file="/dir/file.html"` are both read as wordpress/wp-contents/dir/file.html. The `..` folder name is also stripped from file paths to prevent backing out of the wp-content/ folder.
 
@@ -88,23 +87,23 @@ Version components: `{major}.{minor}.{bugfix}[-{stage}.{level}]`
 
 <h3>Changelog / Release Notes</h3>
 
-**Version 2.9.1 (2026/12/25)**
+**Version 2.10.0 (2026/12/26)**
 
 * **New Features**
 	* None.
 * **Improvements**
-	* None.
+	* Removed "uft8" argument to encode HTML entities.
 * **Bugfixes**
 	* None.
 * **Developer Notes**
-	* Replaced call to `utf8_decode()` for PHP 8.2.
+	* None.
 * **Requires At Least**
 	* PHP v7.4.33.
 	* WordPress v6.0.
 
 == Upgrade Notice ==
 
-= 2.9.1 =
+= 2.10.0 =
 
-(2026/12/25) Replaced call to `utf8_decode()` for PHP 8.2.
+(2026/12/26) Removed "uft8" argument to encode HTML entities.
 
